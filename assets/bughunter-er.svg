@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="er-title er-desc">
+  <title id="er-title">Логическая ER-диаграмма системы BugHunter</title>
+  <desc id="er-desc">Пять сущностей: Users, Projects, Bugs, Comments и BugHistory. Показаны первичные ключи PK, внешние ключи FK и связи 1:M.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6f7f9c"/>
+    </marker>
+    <style>
+      .ent { fill: #121822; stroke: #2b3648; stroke-width: 1.5; }
+      .ent-head { fill: #1a2231; }
+      .ent-line { stroke: #2b3648; stroke-width: 1; }
+      .ent-title { fill: #f4d193; font: 600 15px "Segoe UI", Arial, sans-serif; letter-spacing: .04em; }
+      .ent-sub { fill: #8d99ad; font: 11px "Cascadia Mono", Consolas, monospace; }
+      .attr { fill: #dbe3ef; font: 12px "Cascadia Mono", Consolas, monospace; }
+      .typ { fill: #8d99ad; font: 11px "Cascadia Mono", Consolas, monospace; }
+      .pk { fill: #e6b45c; font: 700 10px "Cascadia Mono", Consolas, monospace; }
+      .fk { fill: #8fb4ff; font: 700 10px "Cascadia Mono", Consolas, monospace; }
+      .rel { fill: none; stroke: #6f7f9c; stroke-width: 1.5; }
+      .rel-label { fill: #aab6c9; font: 11px "Cascadia Mono", Consolas, monospace; }
+      .rel-pill { fill: #0c1017; opacity: .92; }
+      .card { fill: #e6b45c; font: 700 12px "Segoe UI", Arial, sans-serif; }
+      .card-m { fill: #8d99ad; font: 700 12px "Segoe UI", Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" fill="#0c1017"/>
+
+  <!-- ===== Связи 1:M ===== -->
+  <!-- Users 1:M Projects (lead_id) -->
+  <line class="rel" x1="330" y1="46" x2="860" y2="46" marker-end="url(#arrow)"/>
+  <text class="card" x="338" y="39">1</text>
+  <text class="rel-label" x="595" y="39" text-anchor="middle">lead_id</text>
+  <text class="card-m" x="852" y="39" text-anchor="end">M</text>
+
+  <!-- Users 1:M Bugs (author_id) -->
+  <line class="rel" x1="330" y1="150" x2="470" y2="392" marker-end="url(#arrow)"/>
+  <text class="card" x="342" y="145">1</text>
+  <rect class="rel-pill" x="360" y="250" width="68" height="17" rx="4"/>
+  <text class="rel-label" x="394" y="262" text-anchor="middle">author_id</text>
+  <text class="card-m" x="462" y="388" text-anchor="end">M</text>
+
+  <!-- Users 1:M Bugs (assignee_id) -->
+  <line class="rel" x1="330" y1="186" x2="470" y2="440" marker-end="url(#arrow)"/>
+  <text class="card" x="342" y="181">1</text>
+  <rect class="rel-pill" x="357" y="302" width="80" height="17" rx="4"/>
+  <text class="rel-label" x="397" y="314" text-anchor="middle">assignee_id</text>
+  <text class="card-m" x="462" y="436" text-anchor="end">M</text>
+
+  <!-- Users 1:M Comments (user_id) -->
+  <line class="rel" x1="90" y1="230" x2="90" y2="630" marker-end="url(#arrow)"/>
+  <text class="card" x="100" y="247">1</text>
+  <text class="rel-label" x="78" y="430" text-anchor="middle" transform="rotate(-90 78 430)">user_id</text>
+  <text class="card-m" x="100" y="618">M</text>
+
+  <!-- Users 1:M BugHistory (changed_by) -->
+  <path class="rel" d="M30,200 H14 V875 H1010 V850" marker-end="url(#arrow)"/>
+  <text class="card" x="24" y="220" text-anchor="end">1</text>
+  <rect class="rel-pill" x="470" y="858" width="164" height="18" rx="4"/>
+  <text class="rel-label" x="552" y="871" text-anchor="middle">1:M · changed_by</text>
+
+  <!-- Projects 1:M Bugs (project_id) -->
+  <line class="rel" x1="940" y1="196" x2="800" y2="300" marker-end="url(#arrow)"/>
+  <text class="card" x="948" y="211">1</text>
+  <rect class="rel-pill" x="842" y="230" width="76" height="17" rx="4"/>
+  <text class="rel-label" x="880" y="242" text-anchor="middle">project_id</text>
+  <text class="card-m" x="806" y="294" text-anchor="end">M</text>
+
+  <!-- Bugs 1:M Comments (bug_id) -->
+  <line class="rel" x1="540" y1="588" x2="300" y2="630" marker-end="url(#arrow)"/>
+  <text class="card" x="548" y="600">1</text>
+  <rect class="rel-pill" x="390" y="598" width="60" height="17" rx="4"/>
+  <text class="rel-label" x="420" y="610" text-anchor="middle">bug_id</text>
+  <text class="card-m" x="312" y="625">M</text>
+
+  <!-- Bugs 1:M BugHistory (bug_id) -->
+  <line class="rel" x1="760" y1="588" x2="930" y2="630" marker-end="url(#arrow)"/>
+  <text class="card" x="752" y="600">1</text>
+  <rect class="rel-pill" x="815" y="598" width="60" height="17" rx="4"/>
+  <text class="rel-label" x="845" y="610" text-anchor="middle">bug_id</text>
+  <text class="card-m" x="922" y="625">M</text>
+
+  <!-- ===== Users ===== -->
+  <g>
+    <rect class="ent" x="30" y="30" width="300" height="200" rx="10"/>
+    <rect class="ent-head" x="30" y="30" width="300" height="34" rx="10"/>
+    <rect class="ent-head" x="30" y="48" width="300" height="16"/>
+    <line class="ent-line" x1="30" y1="64" x2="330" y2="64"/>
+    <text class="ent-title" x="44" y="53">Users</text>
+    <text class="ent-sub" x="316" y="53" text-anchor="end">Пользователи</text>
+    <text class="pk" x="42" y="82">PK</text><text class="attr" x="70" y="82">user_id</text><text class="typ" x="318" y="82" text-anchor="end">INTEGER</text>
+    <text class="attr" x="70" y="106">full_name</text><text class="typ" x="318" y="106" text-anchor="end">VARCHAR(150)</text>
+    <text class="attr" x="70" y="130">email</text><text class="typ" x="318" y="130" text-anchor="end">VARCHAR(150)</text>
+    <text class="attr" x="70" y="154">password_hash</text><text class="typ" x="318" y="154" text-anchor="end">VARCHAR(255)</text>
+    <text class="attr" x="70" y="178">role</text><text class="typ" x="318" y="178" text-anchor="end">VARCHAR(20)</text>
+    <text class="attr" x="70" y="202">created_at</text><text class="typ" x="318" y="202" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <!-- ===== Projects ===== -->
+  <g>
+    <rect class="ent" x="860" y="30" width="300" height="166" rx="10"/>
+    <rect class="ent-head" x="860" y="30" width="300" height="34" rx="10"/>
+    <rect class="ent-head" x="860" y="48" width="300" height="16"/>
+    <line class="ent-line" x1="860" y1="64" x2="1160" y2="64"/>
+    <text class="ent-title" x="874" y="53">Projects</text>
+    <text class="ent-sub" x="1146" y="53" text-anchor="end">Проекты</text>
+    <text class="pk" x="872" y="82">PK</text><text class="attr" x="900" y="82">project_id</text><text class="typ" x="1148" y="82" text-anchor="end">INTEGER</text>
+    <text class="attr" x="900" y="106">code</text><text class="typ" x="1148" y="106" text-anchor="end">VARCHAR(20)</text>
+    <text class="attr" x="900" y="130">project_name</text><text class="typ" x="1148" y="130" text-anchor="end">VARCHAR(200)</text>
+    <text class="fk" x="872" y="154">FK</text><text class="attr" x="900" y="154">lead_id</text><text class="typ" x="1148" y="154" text-anchor="end">→ Users</text>
+    <text class="attr" x="900" y="178">created_at</text><text class="typ" x="1148" y="178" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <!-- ===== Bugs ===== -->
+  <g>
+    <rect class="ent" x="470" y="300" width="380" height="288" rx="10"/>
+    <rect class="ent-head" x="470" y="300" width="380" height="34" rx="10"/>
+    <rect class="ent-head" x="470" y="318" width="380" height="16"/>
+    <line class="ent-line" x1="470" y1="334" x2="850" y2="334"/>
+    <text class="ent-title" x="484" y="323">Bugs</text>
+    <text class="ent-sub" x="836" y="323" text-anchor="end">Дефекты</text>
+    <text class="pk" x="482" y="352">PK</text><text class="attr" x="510" y="352">bug_id</text><text class="typ" x="838" y="352" text-anchor="end">INTEGER</text>
+    <text class="fk" x="482" y="376">FK</text><text class="attr" x="510" y="376">project_id</text><text class="typ" x="838" y="376" text-anchor="end">→ Projects</text>
+    <text class="fk" x="482" y="400">FK</text><text class="attr" x="510" y="400">author_id</text><text class="typ" x="838" y="400" text-anchor="end">→ Users</text>
+    <text class="fk" x="482" y="424">FK</text><text class="attr" x="510" y="424">assignee_id</text><text class="typ" x="838" y="424" text-anchor="end">→ Users</text>
+    <text class="attr" x="510" y="448">title</text><text class="typ" x="838" y="448" text-anchor="end">VARCHAR(200)</text>
+    <text class="attr" x="510" y="472">severity</text><text class="typ" x="838" y="472" text-anchor="end">VARCHAR(20)</text>
+    <text class="attr" x="510" y="496">priority</text><text class="typ" x="838" y="496" text-anchor="end">VARCHAR(20)</text>
+    <text class="attr" x="510" y="520">status</text><text class="typ" x="838" y="520" text-anchor="end">VARCHAR(20)</text>
+    <text class="attr" x="510" y="544">created_at</text><text class="typ" x="838" y="544" text-anchor="end">TIMESTAMP</text>
+    <text class="attr" x="510" y="568">updated_at</text><text class="typ" x="838" y="568" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <!-- ===== Comments ===== -->
+  <g>
+    <rect class="ent" x="30" y="630" width="310" height="170" rx="10"/>
+    <rect class="ent-head" x="30" y="630" width="310" height="34" rx="10"/>
+    <rect class="ent-head" x="30" y="648" width="310" height="16"/>
+    <line class="ent-line" x1="30" y1="664" x2="340" y2="664"/>
+    <text class="ent-title" x="44" y="653">Comments</text>
+    <text class="ent-sub" x="326" y="653" text-anchor="end">Комментарии</text>
+    <text class="pk" x="42" y="682">PK</text><text class="attr" x="70" y="682">comment_id</text><text class="typ" x="328" y="682" text-anchor="end">INTEGER</text>
+    <text class="fk" x="42" y="706">FK</text><text class="attr" x="70" y="706">bug_id</text><text class="typ" x="328" y="706" text-anchor="end">→ Bugs</text>
+    <text class="fk" x="42" y="730">FK</text><text class="attr" x="70" y="730">user_id</text><text class="typ" x="328" y="730" text-anchor="end">→ Users</text>
+    <text class="attr" x="70" y="754">body</text><text class="typ" x="328" y="754" text-anchor="end">TEXT</text>
+    <text class="attr" x="70" y="778">created_at</text><text class="typ" x="328" y="778" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <!-- ===== BugHistory ===== -->
+  <g>
+    <rect class="ent" x="850" y="630" width="320" height="220" rx="10"/>
+    <rect class="ent-head" x="850" y="630" width="320" height="34" rx="10"/>
+    <rect class="ent-head" x="850" y="648" width="320" height="16"/>
+    <line class="ent-line" x1="850" y1="664" x2="1170" y2="664"/>
+    <text class="ent-title" x="864" y="653">BugHistory</text>
+    <text class="ent-sub" x="1156" y="653" text-anchor="end">Журнал аудита</text>
+    <text class="pk" x="862" y="682">PK</text><text class="attr" x="890" y="682">history_id</text><text class="typ" x="1158" y="682" text-anchor="end">INTEGER</text>
+    <text class="fk" x="862" y="706">FK</text><text class="attr" x="890" y="706">bug_id</text><text class="typ" x="1158" y="706" text-anchor="end">→ Bugs</text>
+    <text class="fk" x="862" y="730">FK</text><text class="attr" x="890" y="730">changed_by</text><text class="typ" x="1158" y="730" text-anchor="end">→ Users</text>
+    <text class="attr" x="890" y="754">field</text><text class="typ" x="1158" y="754" text-anchor="end">VARCHAR(50)</text>
+    <text class="attr" x="890" y="778">old_val</text><text class="typ" x="1158" y="778" text-anchor="end">TEXT</text>
+    <text class="attr" x="890" y="802">new_val</text><text class="typ" x="1158" y="802" text-anchor="end">TEXT</text>
+    <text class="attr" x="890" y="826">changed_at</text><text class="typ" x="1158" y="826" text-anchor="end">TIMESTAMP</text>
+  </g>
+</svg>
